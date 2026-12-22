@@ -872,8 +872,8 @@ export async function createScene(canvas, card) {
     const floatFactor = openFade * motion;
     const floatY = Math.sin(elapsed * 1.15) * 0.016 * floatFactor;
     const floatRotZ = Math.sin(elapsed * 0.8) * 0.004 * floatFactor;
-    const baseRotX = 0.012 * openFade;
-    const baseRotY = -0.035 * openFade;
+    const baseRotX = -0.28 * openFade - 0.10;
+    const baseRotY = -0.22 * openFade - 0.08;
 
     const targetRotX = baseRotX + tiltX + orbitX + hoverY * 0.06 * openFade;
     const targetRotY = baseRotY + tiltY + orbitY + hoverX * 0.08 * openFade;

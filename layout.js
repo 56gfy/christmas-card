@@ -22,7 +22,7 @@ export const COVER_PX_H = 1316;
 export const BEND_SEGMENTS = 24;
 
 /** Max cover opening angle (rad): the cover opens to the LEFT. */
-export const OPEN_MAX = Math.PI * 0.94;
+export const OPEN_MAX = Math.PI * 0.78;
 
 /** Paper-cut piece's cut-edge backing depth. */
 export const LAYER_BACKING_DEPTH = 0.0028;
