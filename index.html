@@ -5,14 +5,33 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="theme-color" content="#fbfaf9"><link rel="icon" href="data:,">
   <title>纸上来信</title><link rel="stylesheet" href="./vendor/fonts/fonts.css"><link rel="stylesheet" href="./paper.css">
-<style>#toggle,#credit{display:none!important}</style></head>
+<style>#toggle,#credit{display:none!important}
+.popup{position:absolute;left:50%;bottom:16%;width:min(62vw,420px);transform:translateX(-50%);pointer-events:none;perspective:900px;z-index:5}
+.popup svg{width:100%;height:auto;overflow:visible;transform-origin:50% 100%;transform:rotateX(88deg) translateY(30px);opacity:0;transition:transform 1.4s cubic-bezier(.2,.9,.25,1.15) .45s,opacity .5s .45s;filter:drop-shadow(0 18px 14px rgba(60,40,20,.35))}
+main[data-open="true"] .popup svg{transform:rotateX(0deg) translateY(0);opacity:1}
+</style></head>
 <body>
   <main data-renderer="loading">
     <header><h1>纸雕贺卡</h1></header>
     <div class="stage" id="stage">
       <img class="proof" src="./art/cover.webp" alt="纸雕贺卡封面" draggable="false">
       <canvas aria-hidden="true"></canvas>
-      <article id="letter" aria-label="贺卡内页" hidden><div class="writing" tabindex="0" role="region" aria-label="内页文字"><p id="greeting"></p><p id="message"></p><p id="signature"></p></div></article>
+      <div class="popup" aria-hidden="true"><svg viewBox="0 0 420 300">
+<ellipse cx="210" cy="282" rx="180" ry="16" fill="#e8ddc8"/>
+<path d="M40 282 L120 210 L300 210 L380 282 Z" fill="#f4ecd9" stroke="#cbb98f"/>
+<g stroke="#8a6d3b" stroke-width="2">
+<path d="M150 210 V120 L210 82 L270 120 V210 Z" fill="#fffaf0"/>
+<path d="M138 122 L210 72 L282 122 L268 122 L210 86 L152 122 Z" fill="#9e2b25"/>
+<rect x="192" y="158" width="36" height="52" fill="#7a4a2b"/>
+<rect x="164" y="132" width="24" height="28" fill="#ffd98a"/>
+<rect x="232" y="132" width="24" height="28" fill="#ffd98a"/>
+<path d="M210 72 V48" stroke="#8a6d3b"/><path d="M210 48 l26 8 -26 8 Z" fill="#c0392b" stroke="none"/>
+</g>
+<g fill="#1f5c46"><path d="M96 210 l26-58 26 58 Z"/><path d="M102 176 l20-44 20 44 Z"/><path d="M272 210 l26-58 26 58 Z"/><path d="M278 176 l20-44 20 44 Z"/></g>
+<g fill="#e74c3c"><circle cx="122" cy="168" r="5"/><circle cx="112" cy="192" r="5"/><circle cx="298" cy="168" r="5"/><circle cx="308" cy="192" r="5"/></g>
+<g fill="#f6c453"><circle cx="122" cy="146" r="4"/><circle cx="298" cy="146" r="4"/><circle cx="210" cy="104" r="6"/></g>
+<path d="M70 238 q140-26 280 0" fill="none" stroke="#c9a86a" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>
+</svg></div><article id="letter" aria-label="贺卡内页" hidden><div class="writing" tabindex="0" role="region" aria-label="内页文字"><p id="greeting"></p><p id="message"></p><p id="signature"></p></div></article>
     </div>
     <nav class="dock" aria-label="贺卡操作">
       <button type="button" id="toggle" aria-label="翻开贺卡" title="翻开" aria-controls="letter" aria-expanded="false" disabled>
